@@ -1,5 +1,5 @@
     async function updateScore(id, pseudo, score) {
-        const response = await fetch(`http://localhost:3000/scores/${id}`, {
+        const response = await fetch(`${API_URL}/scores/${id}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',

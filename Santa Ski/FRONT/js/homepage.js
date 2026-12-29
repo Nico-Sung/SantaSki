@@ -1,25 +1,13 @@
-window.addEventListener("load", async () => {
-    const progressBar = document.querySelector(".progress");
+const hero = document.querySelector(".top");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    if (!progressBar) {
-        console.error(
-            "L'élément .progress-fill n'a pas été trouvé dans le DOM."
-        );
-        return;
-    }
+function updateParallax() {
+    const { top, height } = hero.getBoundingClientRect();
+    const offset = reducedMotion.matches ? 0 : Math.min(height, Math.max(0, -top));
+    hero.style.setProperty("--scroll", `${offset}px`);
+}
 
-    const response = await fetch("http://localhost:3000/donations/total");
-    const data = await response.json();
-
-    const totalDonations = data.totalDonations;
-    const goal = 50000;
-    const progress = (totalDonations / goal) * 100;
-
-    progressBar.style.width = `${progress}%`;
-    progressBar.textContent = `${totalDonations}€/${goal}€`;
-
-    console.log(totalDonations);
-    console.log(data);
-
-    
-});
+window.addEventListener("scroll", updateParallax, { passive: true });
+window.addEventListener("resize", updateParallax);
+reducedMotion.addEventListener("change", updateParallax);
+updateParallax();

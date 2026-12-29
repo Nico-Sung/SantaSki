@@ -1,137 +1,58 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="stylesheet" href="../css/homepage.css" />
-        <title>Homepage</title>
-    </head>
-    <body>
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accueil · Santa Ski</title>
+    <link rel="stylesheet" href="../css/site.css">
+</head>
+<body class="homepage">
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header>
+        <a class="brand" href="homepage.html"><svg viewBox="0 0 42 32" aria-hidden="true"><path d="M2 28 16 4l8 14 5-9 11 19H2Z M11 14l5 3 4-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>Santa Ski</a>
+        <nav aria-label="Navigation principale">
+            <a href="homepage.html" aria-current="page">Accueil</a>
+            <a href="jeu.html">Jeu</a>
+            <a href="propos.html">À propos</a>
+            <a href="don.html">Faire un don</a>
+        </nav>
+    </header>
+    <main id="contenu">
         <section class="top">
-            <section class="wrapper">
-                <div class="santa-ski">
-                    <h1 class="big-title">Santa ski</h1>
-                </div>
-                <div class="tgt">
-                    <header>
-                        <div class="button-header">
-                            <button class="accueil">Accueil</button>
-                            <a href="don.html"
-                                ><button class="don-btn">
-                                    Faire un Don
-                                </button></a
-                            >
-                            <a href="jeu.html"
-                                ><button class="accueil">Jeu</button></a
-                            >
-                            <a href="propos.html"
-                                ><button class="accueil">À propos</button>
-                            </a>
-                        </div>
-                    </header>
-
-                    <hr />
-                </div>
-                <div class="socials">
-                    <a href=""><img src="../assets/2023_Facebook_icon.svg" alt=""></a>
-                    <a href=""><img src="../assets/X_logo_2023.svg" alt=""></a>
-                    <a href=""><img src="../assets/Instagram_logo_2016.svg" alt=""></a>
-                </div>
-            </section>
-            <section class="wrapper-bot">
-                <div class="more">
-                    <h1>Découvrez qui nous sommes plus en dessous</h1>
-                    <img
-                        src="../assets/arrow_downward_FILL0_wght400_GRAD0_opsz24.svg"
-                        alt=""
-                    />
-                </div>
-            </section>
+            <div class="sky" aria-hidden="true"></div>
+            <h1 class="big-title">Santa Ski</h1>
+            <p class="hero-subtitle">Combiné alpin</p>
+            <div class="hero-ground" aria-hidden="true"></div>
+            <div class="snow" aria-hidden="true"></div>
+            <a class="discover" href="#mission">Découvrir l’association <span>↓</span></a>
         </section>
-
-        <section class="bottom">
-            <section class="wrapper">
-                <div class="top-container">
-                    <h1>Qui sommes nous ?</h1>
-                    <div class="top-container-m">
-
-                        <p>
-                            Santa Ski est une association engagée dans la collecte
-                            de fonds pour offrir des opportunités aux enfants
-                            défavorisés. Nous organisons une série d'événements
-                            passionnants visant à récolter des dons et à permettre
-                            aux enfants de découvrir le ski combiné alpin. Grâce à
-                            la générosité de nos donateurs et au travail acharné de
-                            nos bénévoles, nous sommes en mesure d'offrir à ces
-                            enfants des expériences enrichissantes et inoubliables
-                            sur les pistes. Nous sommes toujours à la recherche de
-                            personnes passionnées et dévouées pour se joindre à nous
-                            en tant que bénévoles lors de nos événements. Que vous
-                            souhaitiez aider à l'organisation, à la logistique ou à
-                            l'encadrement des enfants, chaque contribution est
-                            précieuse et contribue à réaliser notre mission.
-                        </p>
-                        <img src="https://www.skieur.com/media/2019/novembre/img189.jpg" alt="">
-                    </div>
-                </div>
-                <div class="mid-top-container">
-                    <h1>Où sommes nous ?</h1>
-                    <p>Nous sommes présents dans plusieurs villes en France, dont Paris, Marseille et Bordeaux. Dans un futur proche, nous prévoyons d'étendre notre présence à d'autres villes.</p>
-                </div>
-                </div>
-                <div class="mid-mid-container">
-                    <h1>Comment nous aider ?</h1>
-                    <div class="mid-mid-container-m"> 
-                        <img src="../assets/a5782913-63c8-4314-a191-ad2925e34995.png" alt="">
-                        <p>Vous pouvez nous aider de différentes manières. Vous pouvez faire un don en ligne, devenir bénévole lors de nos événements ou simplement partager notre cause sur les réseaux sociaux. Chaque geste compte et nous vous en sommes reconnaissants.</p>
-                    </div>
-                </div>
-                <div class="mid-bot-container">
-                    <h1>Où en sommes nous de notre objectif ?</h1>
-                    <div class="progress-bar">
-                        <div class="progress">
-                            <div class="progress-fill">
-                                <p>25000€/50000€</p>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-                <div class="bot-container">
-                    <video src="../assets/SANTASKI.mp4" controls>ih</video>
-                    <a href="../html/don.html"><button class="don">Faites un don</button></a>
-                    <p class="don-text">
-                        Aidez les enfants à leur faire découvrir le ski combiné
-                        alpin !
-                    </p>
-                </div>
+        <div class="wrap" id="mission">
+            <section class="grid">
+                <div><small>Notre mission</small>
+                <h2>La montagne pour tous</h2>
+                <p>Santa Ski organise des événements pour financer des séjours au ski pour les enfants dont les familles ne peuvent pas assumer le coût des vacances à la montagne.</p>
+                <a class="link" href="propos.html">En savoir plus →</a></div>
+                <div class="panel"><div class="fund">
+                <strong>Objectif de la collecte</strong>
+                <progress max="50000" value="0" aria-label="Collecte sur 50 000 euros"></progress>
+                <p id="total" role="status">Chargement de la collecte…</p>
+            </div>
+                <a class="btn" href="don.html">Faire un don →</a></div>
             </section>
+            <section class="band">
+            <div><h2>Devenir bénévole</h2>
+            <p>Aidez-nous à organiser les événements, à préparer le matériel ou à encadrer les enfants.</p></div>
+            <a class="btn" href="mailto:SantaSki@gmail.com?subject=Bénévolat">Contacter l’équipe ↗</a>
         </section>
-
-        <section class="footer">
-            <section class="wrapper">
-                <div class="footer-container">
-                    <div class="footer-left">
-                        <h2>À propos</h2>
-                        <p>
-                            Santa ski est une association qui a pour but de
-                            récolter des dons pour les enfants défavorisés.
-                        </p>
-                    </div>
-                    <div class="footer-right">
-                        <h2>Contact</h2>
-                        <p>
-                            <span>Adresse:</span> 123 rue de la neige, Pôle Nord
-                        </p>
-                        <p><span>Téléphone:</span> 01 23 45 67 89</p>
-                        <p>
-                            <span>Email: SantaSki@gmail.com</span>
-                        </p>
-                    </div>
-                </div>
-            </section>
-        </section>
-        <script src="../js/homepage.js"></script>
-        <script src="../js/defilement.js"></script>
-    </body>
+        </div>
+    </main>
+    <footer>
+        <a class="brand" href="homepage.html"><svg viewBox="0 0 42 32" aria-hidden="true"><path d="M2 28 16 4l8 14 5-9 11 19H2Z M11 14l5 3 4-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>Santa Ski</a>
+        <a href="mailto:SantaSki@gmail.com">SantaSki@gmail.com ↗</a>
+    </footer>
+    <script src="../js/config.js"></script>
+    <script src="../js/site.js"></script>
+    <script src="../js/homepage.js"></script>
+    <script src="../js/fund.js"></script>
+</body>
 </html>

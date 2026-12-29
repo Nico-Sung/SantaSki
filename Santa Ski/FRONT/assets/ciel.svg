@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="sky" x2="0.35" y2="0.65">
+   <stop stop-color="#568bab"/><stop offset=".44" stop-color="#80bed6"/>
+   <stop offset=".77" stop-color="#bfdee5"/><stop offset="1" stop-color="#fff0df"/>
+  </linearGradient>
+  <linearGradient id="cloud" x2="0" y2="1">
+   <stop stop-color="#ffdfc8"/><stop offset=".28" stop-color="#e4bfb5"/><stop offset=".6" stop-color="#a7a5b3"/><stop offset="1" stop-color="#fff0df"/>
+  </linearGradient>
+  <filter id="mist" x="-20%" y="-50%" width="140%" height="200%">
+   <feTurbulence baseFrequency=".009 .017" numOctaves="5" seed="12" result="noise"/>
+   <feDisplacementMap in="SourceGraphic" in2="noise" scale="95" xChannelSelector="R" yChannelSelector="G"/>
+   <feGaussianBlur stdDeviation="3"/>
+  </filter>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+ <g filter="url(#mist)">
+  <path fill="url(#cloud)" opacity=".8" d="M-80 160Q20 170 100 240T280 315Q370 255 440 334Q535 290 622 370Q700 330 800 425L1250 620H-80Z"/>
+  <path fill="#ffe2ce" opacity=".58" d="M-50 415Q130 300 260 400T550 400Q690 365 770 400Q820 310 940 390T1300 430L1700 330V670H-50Z"/>
+  <path fill="#ffd7c3" opacity=".48" d="M20 92L460 -35 350 22ZM270 120L800 -60 540 48ZM580 190L820 130 740 170Z"/>
+ </g>
+</svg>

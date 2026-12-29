@@ -1,25 +1,26 @@
-window.addEventListener("load", async () => {
-    const scoreList = document.getElementById("score-list");
+const list = document.querySelector("#score-list");
+const state = document.querySelector("#state");
 
-    const response = await fetch("http://localhost:3000/scores");
-    const scores = await response.json();
+function scoreRow({ pseudo, score }) {
+    const row = document.createElement("li");
+    const name = document.createElement("strong");
+    name.textContent = pseudo;
+    row.append(name, score.toLocaleString("fr-FR") + " pts");
+    return row;
+}
 
-    console.log(scores);
+async function loadScores() {
+    try {
+        const scores = await request("/scores");
+        list.replaceChildren(...scores.map(scoreRow));
+        state.textContent = scores.length ? "" : "Publiez le premier score !";
+    } catch {
+        state.textContent = "Classement momentanément indisponible.";
+    }
+}
 
-    scores.forEach((score) => {
-        const listItem = document.createElement("li");
-        listItem.textContent = `${score.pseudo}: ${score.score}`;
-
-        const deleteButton = document.createElement("button");
-        deleteButton.textContent = "Supprimer";
-        deleteButton.addEventListener("click", async () => {
-            await fetch(`http://localhost:3000/scores/${score.id}`, {
-                method: "DELETE",
-            });
-            listItem.remove();
-        });
-
-        listItem.appendChild(deleteButton);
-        scoreList.appendChild(listItem);
-    });
-});
+loadScores();
+bindForm(document.querySelector("#game"), "/scores", () => ({
+    pseudo: document.querySelector("#pseudo").value.trim(),
+    score: document.querySelector("#score").valueAsNumber
+}), "Score enregistré !", loadScores);

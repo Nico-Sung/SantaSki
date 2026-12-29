@@ -4,7 +4,7 @@ document.getElementById("submit").addEventListener("click", async (event) => {
     const pseudo = document.getElementById("pseudo").value;
     const score = Number(document.getElementById("score").value);
 
-    const response = await fetch("http://localhost:3000/scores", {
+    const response = await fetch(`${API_URL}/scores`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",

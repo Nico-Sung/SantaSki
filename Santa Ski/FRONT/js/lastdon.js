@@ -6,8 +6,14 @@ window.addEventListener("load", async () => {
         return;
     }
 
-    const response = await fetch("http://localhost:3000/donations/last");
+    const response = await fetch(`${API_URL}/donations/last`);
     const data = await response.json();
+
+    // No donation yet: invite people to make the first one instead of failing.
+    if (!data) {
+        lastDonorElement.textContent = "Aucun don pour le moment : soyez le premier !";
+        return;
+    }
 
     const lastDonor = data.donorName;
     const lastDonationAmount = data.amount;

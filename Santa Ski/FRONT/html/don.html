@@ -1,164 +1,73 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="stylesheet" href="../css/don.css" />
-        <title>Don</title>
-    </head>
-    <body>
-        <section class="top">
-            <section class="wrapper">
-                <div class="tgt">
-                    <div class="logo">
-                        <a href="./homepage.html"
-                            ><img src="../assets/logo_final.png" alt="logo"
-                        /></a>
-                    </div>
-                    <header>
-                        <div class="button-header">
-                            <a href="homepage.html"
-                                ><button class="accueil">Accueil</button></a
-                            >
-                            <button class="don-btn">Dons</button>
-                            <a href="jeu.html"
-                                ><button class="accueil">Jeu</button></a
-                            >
-                            <a href="propos.html"
-                                ><button class="accueil">À propos</button></a
-                            >
-                        </div>
-                    </header>
-                </div>
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Faire un don · Santa Ski</title>
+    <link rel="stylesheet" href="../css/site.css">
+</head>
+<body class="don">
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header>
+        <a class="brand" href="homepage.html"><svg viewBox="0 0 42 32" aria-hidden="true"><path d="M2 28 16 4l8 14 5-9 11 19H2Z M11 14l5 3 4-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>Santa Ski</a>
+        <nav aria-label="Navigation principale">
+            <a href="homepage.html">Accueil</a>
+            <a href="jeu.html">Jeu</a>
+            <a href="propos.html">À propos</a>
+            <a href="don.html" aria-current="page">Faire un don</a>
+        </nav>
+    </header>
+    <main id="contenu">
+        <div class="wrap">
+        <div class="grid">
+            <section>
+                <small>Collecte solidaire</small>
+                <h1>Faire un don</h1>
+                <p>Votre soutien aide des enfants à partir en vacances au ski et à découvrir le combiné alpin.</p>
+                <div class="fund">
+                <strong>Objectif de la collecte</strong>
+                <progress max="50000" value="0" aria-label="Collecte sur 50 000 euros"></progress>
+                <p id="total" role="status">Chargement de la collecte…</p>
+            </div>
+                <p id="last" role="status"></p>
             </section>
+            <form class="panel" id="donation">
+                <h2>Mon don</h2>
+                <div class="choices">
+                    <button type="button" aria-pressed="false">10 €</button>
+                    <button type="button" aria-pressed="false">25 €</button>
+                    <button type="button" aria-pressed="false">50 €</button>
+                    <button type="button" aria-pressed="false">100 €</button>
+                </div>
+                <label for="amount">Montant en euros entiers</label>
+                <input type="number" id="amount" min="1" step="1" max="2147483647" placeholder="Montant libre" required>
+                <label for="donorName">Nom ou pseudo affiché publiquement</label>
+                <input id="donorName" maxlength="48" pattern=".*\S.*" required placeholder="Ex. Camille">
+                <p class="note">Ce formulaire enregistre une promesse de don. Aucun paiement ne sera effectué.</p>
+                <button class="btn">Enregistrer ma promesse</button>
+                <output role="status"></output>
+            </form>
+        </div>
+        <section class="band">
+            <div><h2>Devenir bénévole</h2>
+            <p>Aidez-nous à organiser les événements, à préparer le matériel ou à encadrer les enfants.</p></div>
+            <a class="btn" href="mailto:SantaSki@gmail.com?subject=Bénévolat">Contacter l’équipe ↗</a>
         </section>
-
-        <section class="main-container">
-            <section class="wrapper">
-                <h1>Faites un don</h1>
-                <p>
-                    Aidez les enfants à leur faire découvrir le ski combiné
-                    alpin !
-                </p>
-                <div class="last">
-                    <div class="empty"></div>
-                    <p class="last-donor"></p>
-                </div>
-                <div class="donation">
-                    <div class="don">
-                        <form class="mon-don" method="POST">
-                            <h2>Mon don</h2>
-                            <hr />
-                            <label for="amount">Montant du don:</label>
-                            <input
-                                type="number"
-                                name="amount"
-                                id="amount"
-                                required
-                            />
-                            <label for="name">Nom:</label>
-                            <input
-                                type="text"
-                                name="donorName"
-                                id="donorName"
-                                name="name"
-                                required
-                            />
-                            <label for="email">Email:</label>
-                            <input type="email" id="email" name="email" />
-                            <label for="message">Message:</label>
-                            <textarea id="message" name="message"></textarea>
-                            <button type="submit">Envoyer</button>
-                        </form>
-                    </div>
-                </div>
-
-                <div class="benevole">
-                    <h2>Devenir bénévole</h2>
-                    <p>
-                        Vous pouvez également devenir bénévole pour notre
-                        association. Pour cela, veuillez nous contacter à
-                        l'adresse suivante: SantaSki@gmail.com
-                    </p>
-                </div>
-
-                <h2 class="actualité">Actualités</h2>
-                <div class="actualités">
-                    <div class="news">
-                        <h3>Nouvelle affiche pour les prochains JO d'hiver</h3>
-                        <p>
-                            L'agence Canica a réalisé une nouvelle affiche pour
-                            les prochains JO d'hiver. Cette affiche met en avant
-                            l'association SantaSki et son engagement envers les
-                            enfants défavorisés.
-                        </p>
-                        <img
-                            src="../assets/a5782913-63c8-4314-a191-ad2925e34995.png"
-                            alt=""
-                        />
-                    </div>
-                    <div class="news">
-                        <h3>Vidéo promotionnelle</h3>
-                        <p>
-                            L'agence 3D a réalisé une vidéo promotionnelle pour
-                            SantaSki. Cette vidéo met en avant les valeurs de
-                            l'association et son engagement envers les enfants
-                            défavorisés.
-                        </p>
-                        <video src="../assets/SANTASKI.mp4" controls></video>
-                    </div>
-                    <div class="news">
-                        <h3>Nouvelle application SantaSki</h3>
-                        <p>
-                            L'agence Canica a développé une application mobile
-                            pour l'association SantaSki. Cette application
-                            permettra aux utilisateurs de faire des dons en
-                            ligne, de suivre l'actualité de l'association et de
-                            participer à des événements exclusifs.
-                        </p>
-                        <img src="../assets/IMG_2392.jpg" alt="" />
-                    </div>
-                </div>
-            </section>
+        <section class="news">
+            <h2>Actualités</h2>
+            <details><summary>Jeux d’hiver</summary>L’agence Canica a conçu une affiche pour les Jeux d’hiver qui met en lumière Santa Ski.</details>
+            <details><summary>Vidéo de l’association</summary>L’agence 3D a réalisé une vidéo sur notre engagement auprès des enfants.</details>
+            <details><summary>Application Santa Ski</summary>L’application développée par Canica permettra de suivre nos actualités et de participer à nos événements.</details>
         </section>
-
-        <section class="footer">
-            <section class="wrapper">
-                <div class="footer-container">
-                    <div class="footer-left">
-                        <h2>À propos</h2>
-                        <p>
-                            Santa ski est une association qui a pour but de
-                            récolter des dons pour les enfants défavorisés.
-                        </p>
-                    </div>
-                    <div class="footer-right">
-                        <h2>Contact</h2>
-                        <p>
-                            <span>Adresse:</span> 123 rue de la neige, Pôle Nord
-                        </p>
-                        <p><span>Téléphone:</span> 01 23 45 67 89</p>
-                        <p>
-                            <span>Email: SantaSki@gmail.com</span>
-                        </p>
-                    </div>
-                    <div class="socials">
-                        <a href=""
-                            ><img src="../assets/2023_Facebook_icon.svg" alt=""
-                        /></a>
-                        <a href=""
-                            ><img src="../assets/X_logo_2023.svg" alt=""
-                        /></a>
-                        <a href=""
-                            ><img
-                                src="../assets/Instagram_logo_2016.svg"
-                                alt=""
-                        /></a>
-                    </div>
-                </div>
-            </section>
-        </section>
-        <script src="../js/don.js"></script>
-        <script src="../js/lastdon.js"></script>
-    </body>
+        </div>
+    </main>
+    <footer>
+        <a class="brand" href="homepage.html"><svg viewBox="0 0 42 32" aria-hidden="true"><path d="M2 28 16 4l8 14 5-9 11 19H2Z M11 14l5 3 4-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>Santa Ski</a>
+        <a href="mailto:SantaSki@gmail.com">SantaSki@gmail.com ↗</a>
+    </footer>
+    <script src="../js/config.js"></script>
+    <script src="../js/site.js"></script>
+    <script src="../js/fund.js"></script>
+    <script src="../js/don.js"></script>
+</body>
 </html>

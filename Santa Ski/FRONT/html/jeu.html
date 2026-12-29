@@ -1,109 +1,55 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="stylesheet" href="../css/jeu.css" />
-        <title>Don</title>
-    </head>
-    <body>
-        <section class="top">
-            <section class="wrapper">
-                <div class="tgt">
-                    <div class="logo">
-                        <a href="./homepage.html"><img src="../assets/logo_final.png" alt="logo" /></a>
-                    </div>
-                    <header>
-                        <div class="button-header">
-                            <a href="homepage.html"
-                                ><button class="accueil">Accueil</button></a
-                            >
-                            <a href="don.html">
-                                <button class="don-btn">Dons</button></a
-                            >
-                            <a href="jeu.html">
-                                <button class="accueil">Jeu</button></a
-                            >
-                            <a href="propos.html"><button class="accueil">À propos</button></a>
-                        </div>
-                    </header>
-                </div>
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jeu · Santa Ski</title>
+    <link rel="stylesheet" href="../css/site.css">
+</head>
+<body class="jeu">
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header>
+        <a class="brand" href="homepage.html"><svg viewBox="0 0 42 32" aria-hidden="true"><path d="M2 28 16 4l8 14 5-9 11 19H2Z M11 14l5 3 4-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>Santa Ski</a>
+        <nav aria-label="Navigation principale">
+            <a href="homepage.html">Accueil</a>
+            <a href="jeu.html" aria-current="page">Jeu</a>
+            <a href="propos.html">À propos</a>
+            <a href="don.html">Faire un don</a>
+        </nav>
+    </header>
+    <main id="contenu">
+        <div class="wrap">
+        <div class="grid">
+            <section>
+                <small>Le jeu Santa Ski</small>
+                <h1>Sur les pistes</h1>
+                <p>Guidez le Père Noël avec les flèches du clavier. Évitez les obstacles, ramassez les pièces et retrouvez un maximum d’enfants pour marquer des points.</p>
+                <a class="btn" href="https://we.tl/t-h1HvKfbB9X" target="_blank" rel="noopener">Ouvrir le jeu sur WeTransfer ↗</a>
             </section>
+            <form class="panel" id="game">
+                <h2>Mon score</h2>
+                <label for="pseudo">Pseudo public</label>
+                <input id="pseudo" maxlength="32" pattern=".*\S.*" required>
+                <label for="score">Points</label>
+                <input type="number" id="score" min="0" max="2147483647" required>
+                <p class="note">Un seul score par pseudo. Le nouveau score remplacera le précédent.</p>
+                <button class="btn">Publier mon score</button>
+                <output role="status"></output>
+            </form>
+        </div>
+        <section class="panel ranking">
+            <h2>Classement</h2>
+            <p id="state" role="status">Chargement des scores…</p>
+            <ol id="score-list"></ol>
         </section>
-        <section class="main">
-            <section class="wrapper">
-                <div class="game">
-                    <div class="top-game">
-                        <h1>Le jeu</h1>
-                        <p>
-                            Vous incarnez le père noël. Votre score augmente en ramassant des pièces, en évitant de prendre des dégâts ainsi qu'en récupérant un maximum d'enfant
-                        </p>
-                        <h3>Lien du jeu</h3>
-                        <a href="https://we.tl/t-h1HvKfbB9X">https://we.tl/t-h1HvKfbB9X</a>
-                    </div>
-                    <div class="game-info">
-                        <h2>Comment jouer:</h2>
-                        <p>
-                            Utilisez les flèches directionnelles pour déplacer
-                            le Père Noël.
-                        </p>
-                    </div>
-                    <div class="score">
-                        <h2>les scores</h2>
-                        <ul id="score-list">
-                            <!-- Les scores seront ajoutés ici -->
-                        </ul>
-                    </div>
-                    <div class="pseudos">
-                        <div class="score-number">
-                            <h2>Entrez votre pseudo</h2>
-                            <input type="text" id="pseudo" />
-                            <h2>Entrez votre score</h2>
-                            <input type="number" id="score" /></input>
-                        </div>
-                        <button id="submit">Envoyer</button>
-                    </div>
-            </section>
-        </section>
-        <section class="footer">
-            <section class="wrapper">
-                <div class="footer-container">
-                    <div class="footer-left">
-                        <h2>À propos</h2>
-                        <p>
-                            Santa ski est une association qui a pour but de
-                            récolter des dons pour les enfants défavorisés.
-                        </p>
-                    </div>
-                    <div class="footer-right">
-                        <h2>Contact</h2>
-                        <p>
-                            <span>Adresse:</span> 123 rue de la neige, Pôle Nord
-                        </p>
-                        <p><span>Téléphone:</span> 01 23 45 67 89</p>
-                        <p>
-                            <span>Email: SantaSki@gmail.com</span>
-                        </p>
-                    </div>
-                    <div class="socials">
-                        <a href=""
-                            ><img src="../assets/2023_Facebook_icon.svg" alt=""
-                        /></a>
-                        <a href=""
-                            ><img src="../assets/X_logo_2023.svg" alt=""
-                        /></a>
-                        <a href=""
-                            ><img
-                                src="../assets/Instagram_logo_2016.svg"
-                                alt=""
-                        /></a>
-                    </div>
-                </div>
-            </section>
-        </section>
-        <script src="../js/score.js"></script>
-        <script src="../js/envoi.js"></script>
-        <script src="../js/echange.js"></script>
-
-    </body>
+        </div>
+    </main>
+    <footer>
+        <a class="brand" href="homepage.html"><svg viewBox="0 0 42 32" aria-hidden="true"><path d="M2 28 16 4l8 14 5-9 11 19H2Z M11 14l5 3 4-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>Santa Ski</a>
+        <a href="mailto:SantaSki@gmail.com">SantaSki@gmail.com ↗</a>
+    </footer>
+    <script src="../js/config.js"></script>
+    <script src="../js/site.js"></script>
+    <script src="../js/score.js"></script>
+</body>
 </html>
